@@ -1,0 +1,39 @@
+/* KasperUI Micro-Interaction Motion Primitives */
+@keyframes kui-breath-scale {
+  0%, 100% { transform: scale(0.84); opacity: 0.55; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes kui-ring-pulse {
+  0% { transform: scale(0.65); opacity: 0.85; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes kui-shimmer-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes kui-wave-bar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes kui-blob-morph {
+  0%, 100% { border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%; }
+  50% { border-radius: 42% 58% 45% 55% / 60% 38% 62% 40%; }
+}
+
+@keyframes kui-spring-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.84); }
+  75% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,5 @@
+<!-- 08. Star Rating (星级评分) · KasperUI Studio -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.5l2.3 4.7l5.2.8l-3.8 3.6l.9 5.2L12 16.3l-4.6 2.5l.9-5.2L4.5 10l5.2-.8z" fill="currentColor" fill-opacity="0.16" stroke="none" />
+  <path d="M12 4.5l2.3 4.7l5.2.8l-3.8 3.6l.9 5.2L12 16.3l-4.6 2.5l.9-5.2L4.5 10l5.2-.8z" />
+</svg>

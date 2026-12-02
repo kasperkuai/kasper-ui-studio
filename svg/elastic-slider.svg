@@ -1,0 +1,11 @@
+<!-- 34. Elastic Slider (弹性读数滑块) · KasperUI Studio -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8.5 8.5h7v5h-7z" fill="currentColor" fill-opacity="0.16" stroke="none" />
+  <path d="M4 11h4" />
+  <path d="M16 11h4" />
+  <path d="M8.5 8.5h7v5h-7z" />
+  <path d="M6 16.5v1.5" />
+  <path d="M10 16.5v1.5" />
+  <path d="M14 16.5v1.5" />
+  <path d="M18 16.5v1.5" />
+</svg>

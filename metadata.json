@@ -1,0 +1,6 @@
+{
+  "name": "KasperUI Moments & Icon Studio",
+  "description": "Interactive UI/UX icon series studio, micro-interaction workbench, and personal design system exporter for GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,9 @@
+<!-- 10. Mini Player (迷你播放器) · KasperUI Studio -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6.5 8h4v4h-4z" fill="currentColor" fill-opacity="0.16" stroke="none" />
+  <path d="M3.5 6.5A2 2 0 0 1 5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" />
+  <path d="M6.5 8h4v4h-4z" />
+  <path d="M10 15.5l4-2.5l-4-2.5z" />
+  <path d="M16.5 8v4" />
+  <path d="M14.5 9.5v2.5" />
+</svg>

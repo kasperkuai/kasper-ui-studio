@@ -1,0 +1,47 @@
+/* KasperUI Moments & Pro Max Tokens
+ * Synthesized from guanmo-ai/ui-moments & nextlevelbuilder/ui-ux-pro-max-skill
+ */
+:root {
+  /* 60% Neutral Canvas */
+  --kui-bg-canvas: #fafafb;
+  --kui-bg-surface: #ffffff;
+  --kui-bg-subtle: #f4f4f5;
+
+  /* 30% Structural Borders & Ink */
+  --kui-border-hairline: #e4e4e7;
+  --kui-ink-primary: #09090b;
+  --kui-ink-secondary: #52525b;
+  --kui-ink-muted: #71717a;
+
+  /* 10% High-Intent Accent */
+  --kui-accent: #2563eb;
+  --kui-accent-soft: rgba(37, 99, 235, 0.14);
+
+  /* Typography */
+  --kui-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --kui-font-sans: 'DM Sans', system-ui, sans-serif;
+  --kui-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radii & Spacing */
+  --kui-radius-sm: 6px;
+  --kui-radius-md: 10px;
+  --kui-radius-lg: 14px;
+  --kui-hit-target-min: 44px;
+
+  /* UI Moments Physics & Settling Motion */
+  --kui-ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --kui-duration-micro: 180ms;
+  --kui-duration-panel: 260ms;
+}
+
+.dark {
+  --kui-bg-canvas: #09090b;
+  --kui-bg-surface: #111114;
+  --kui-bg-subtle: #18181b;
+  --kui-border-hairline: #27272a;
+  --kui-ink-primary: #fafafa;
+  --kui-ink-secondary: #a1a1aa;
+  --kui-ink-muted: #71717a;
+  --kui-accent: #3b82f6;
+  --kui-accent-soft: rgba(59, 130, 246, 0.18);
+}

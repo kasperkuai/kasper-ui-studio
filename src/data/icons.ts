@@ -1,0 +1,892 @@
+import type { SeriesMeta, UIIconDefinition } from '../types/icon';
+
+export const ICON_SERIES_META: SeriesMeta[] = [
+  {
+    id: 'all',
+    label: 'All 36',
+    labelZh: '全部 36 项',
+    subtitle: '36 live UI/UX micro-interactions & 24×24 vector icons',
+    subtitleZh: '36 个可交互微动效标本与 24×24 界面图标系列',
+  },
+  {
+    id: 'moments',
+    label: 'Feedback & Pulse',
+    labelZh: '呼吸与反馈',
+    subtitle: 'Breath rings, orbit, heartbeat, upload & morphing motion',
+    subtitleZh: '呼吸环、轨道、心电波形、上传与液态形变反馈',
+  },
+  {
+    id: 'navigation',
+    label: 'Controls & Sliders',
+    labelZh: '控件与滑块',
+    subtitle: 'Theme switch, elastic slider, notch ruler, quantity & cord',
+    subtitleZh: '主题开关、弹性滑块、刻度尺、步进器与物理拉绳',
+  },
+  {
+    id: 'tokens',
+    label: 'Cards & Media',
+    labelZh: '卡片与媒体',
+    subtitle: 'Cover flow, tilt card, mini player, stories & plan picker',
+    subtitleZh: '3D 视差卡、封面流、迷你播放器、故事环与套餐卡片',
+  },
+  {
+    id: 'workflow',
+    label: 'Interface & Status',
+    labelZh: '界面与状态',
+    subtitle: 'Face ID, radar, skeleton shimmer, toast & magnetic CTA',
+    subtitleZh: '面容扫描、雷达扫描、骨架流光、轻提示与磁吸按钮',
+  },
+];
+
+export const BUILTIN_ICONS: UIIconDefinition[] = [
+  {
+    id: 'breath-rings',
+    indexNum: '01',
+    name: 'Breath Rings',
+    nameZh: '呼吸同心环',
+    series: 'moments',
+    description: 'Concentric ripple rings expanding with calm ambient pulse.',
+    descriptionZh: '向外柔和扩散的同心呼吸光环，传递在线、定位与聚焦状态。',
+    paths: [
+      'M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0',
+      'M12 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0',
+      'M12 12m-8.5 0a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0 -17 0',
+    ],
+    duotoneFills: ['M12 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0'],
+    motionType: 'wave',
+    motionSpec: '2200ms concentric scale(0.65 -> 1.45) + opacity fade out',
+    motionSpecZh: '2200ms 同心环从中心向外缓释缩放与透明度渐隐',
+    keywords: ['breath', 'rings', 'pulse', 'ripple', 'focus'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'like-counter',
+    indexNum: '02',
+    name: 'Like',
+    nameZh: '心动点赞',
+    series: 'moments',
+    description: 'Tactile heart spring pop paired with tabular counter increment.',
+    descriptionZh: '轻按触发心形弹性缩放与等宽数字计数递增反馈。',
+    paths: [
+      'M12 20s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.4 5.5c1.3 0 2.3.7 2.6 1.5c.3-.8 1.3-1.5 2.6-1.5A4.3 4.3 0 0 1 19 9.8C19 15.6 12 20 12 20z',
+    ],
+    duotoneFills: [
+      'M12 20s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.4 5.5c1.3 0 2.3.7 2.6 1.5c.3-.8 1.3-1.5 2.6-1.5A4.3 4.3 0 0 1 19 9.8C19 15.6 12 20 12 20z',
+    ],
+    motionType: 'pop',
+    motionSpec: '280ms spring scale(1 -> 0.84 -> 1.12 -> 1) + tabular counter roll',
+    motionSpecZh: '280ms 弹性缩放回弹并驱动旁侧等宽数字滚动递增',
+    keywords: ['like', 'heart', 'favorite', 'counter', 'social'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'segmented-control',
+    indexNum: '03',
+    name: 'Segmented',
+    nameZh: '分段控制器',
+    series: 'navigation',
+    description: 'Gliding active capsule across Day / Week / Month options.',
+    descriptionZh: '平滑切换日 / 周 / 月维度的弹性胶囊分段选择器。',
+    paths: [
+      'M3.5 8.5A2 2 0 0 1 5.5 6.5h13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z',
+      'M13.5 8.5h5v7h-5z',
+      'M6.5 12h2',
+      'M10.5 12h1',
+    ],
+    duotoneFills: ['M13.5 8.5h5v7h-5z'],
+    motionType: 'slide',
+    motionSpec: '220ms cubic-bezier(0.16, 1, 0.3, 1) pill thumb translation',
+    motionSpecZh: '220ms 阻尼曲线驱动高亮滑块在选项间丝滑滑动',
+    keywords: ['segmented', 'tabs', 'filter', 'pill', 'switch'],
+    sourceInspiration: 'hybrid',
+  },
+  {
+    id: 'theme-switch',
+    indexNum: '04',
+    name: 'Theme Switch',
+    nameZh: '主题开关',
+    series: 'navigation',
+    description: 'Binary light/dark toggle with rotating moon-sun thumb.',
+    descriptionZh: '带有日月形态旋转切换与墨滴阻尼感的外观模式开关。',
+    paths: [
+      'M6.5 7h11a5 5 0 0 1 0 10h-11a5 5 0 0 1 0-10z',
+      'M16.5 12m-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0',
+      'M7.5 10.5a2 2 0 0 0 2 3',
+    ],
+    duotoneFills: ['M6.5 7h11a5 5 0 0 1 0 10h-11a5 5 0 0 1 0-10z'],
+    motionType: 'slide',
+    motionSpec: '220ms spring thumb glide + 45deg icon rotation',
+    motionSpecZh: '220ms 拇指滑块位移叠加日月图标轻旋转过渡',
+    keywords: ['theme', 'dark', 'light', 'switch', 'toggle'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'tab-bar',
+    indexNum: '05',
+    name: 'Tab Bar',
+    nameZh: '悬浮导航坞',
+    series: 'tokens',
+    description: 'Floating bottom dock with active bubble indicator.',
+    descriptionZh: '底部悬浮胶囊导航坞，激活项带气泡抬升与高亮底衬。',
+    paths: [
+      'M3.5 9A2.5 2.5 0 0 1 6 6.5h12A2.5 2.5 0 0 1 20.5 9v6a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 15z',
+      'M7.5 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+      'M12 12h.01',
+      'M16.5 12h.01',
+    ],
+    duotoneFills: ['M5 8.5h5v7H5z'],
+    motionType: 'pop',
+    motionSpec: '180ms active indicator slide + scale(1.06) lift',
+    motionSpecZh: '180ms 激活气泡跟随平移与轻盈抬升反馈',
+    keywords: ['tabbar', 'dock', 'navigation', 'mobile', 'pill'],
+    sourceInspiration: 'ui-ux-pro-max',
+  },
+  {
+    id: 'arc-breath',
+    indexNum: '06',
+    name: 'Arc Breath',
+    nameZh: '弧光呼吸',
+    series: 'moments',
+    description: 'Variable-sweep orbital loader with calm rotational cadence.',
+    descriptionZh: '随旋转动态伸缩弧长的精密呼吸加载环。',
+    paths: [
+      'M12 4a8 8 0 1 1-6.5 3.3',
+      'M12 7.5a4.5 4.5 0 0 1 4.5 4.5',
+    ],
+    duotoneFills: ['M12 12m-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0'],
+    motionType: 'tick',
+    motionSpec: '2000ms smooth arc dash sweep + continuous rotation',
+    motionSpecZh: '2000ms 线性旋转配合弧长呼吸式伸缩动画',
+    keywords: ['arc', 'loader', 'spinner', 'breath', 'ring'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'upload-confirm',
+    indexNum: '07',
+    name: 'Upload',
+    nameZh: '上传完成',
+    series: 'moments',
+    description: 'Circular progress ring morphing into crisp checkmark badge.',
+    descriptionZh: '圆形上传进度环完成后瞬时弹出对勾确认态。',
+    paths: [
+      'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0',
+      'M8.8 12.2l2.1 2.1l4.4-4.4',
+    ],
+    duotoneFills: ['M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0'],
+    motionType: 'draw',
+    motionSpec: '320ms stroke-dashoffset checkmark reveal + subtle pop',
+    motionSpecZh: '320ms 对勾路径描边绘制叠加完成态回弹',
+    keywords: ['upload', 'done', 'check', 'confirm', 'progress'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'star-rating',
+    indexNum: '08',
+    name: 'Star Rating',
+    nameZh: '星级评分',
+    series: 'navigation',
+    description: 'Interactive 5-star selector with staggered fill animation.',
+    descriptionZh: '支持点击评分的星级阵列，附带逐星点亮与分值更新。',
+    paths: [
+      'M12 4.5l2.3 4.7l5.2.8l-3.8 3.6l.9 5.2L12 16.3l-4.6 2.5l.9-5.2L4.5 10l5.2-.8z',
+    ],
+    duotoneFills: [
+      'M12 4.5l2.3 4.7l5.2.8l-3.8 3.6l.9 5.2L12 16.3l-4.6 2.5l.9-5.2L4.5 10l5.2-.8z',
+    ],
+    motionType: 'pop',
+    motionSpec: '160ms per-star spring bounce on hover & selection',
+    motionSpecZh: '160ms 逐星弹性跳跃点亮与等宽评分数值更新',
+    keywords: ['star', 'rating', 'review', 'score', 'feedback'],
+    sourceInspiration: 'hybrid',
+  },
+  {
+    id: 'radar-sweep',
+    indexNum: '09',
+    name: 'Radar',
+    nameZh: '雷达扫描',
+    series: 'workflow',
+    description: '360deg sweeping beam inside calibrated polar grid.',
+    descriptionZh: '极坐标同心刻度盘内的 360° 扇形扫描雷达仪。',
+    paths: [
+      'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0',
+      'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+      'M12 12l5.2-5.2',
+      'M12 4v2',
+      'M12 18v2',
+    ],
+    duotoneFills: ['M12 12L12 4a8 8 0 0 1 5.6 2.3z'],
+    motionType: 'tick',
+    motionSpec: '3200ms continuous polar sweep with trailing gradient sector',
+    motionSpecZh: '3200ms 匀速极坐标扇面扫描与目标点闪烁',
+    keywords: ['radar', 'scan', 'search', 'discover', 'polar'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'mini-player',
+    indexNum: '10',
+    name: 'Mini Player',
+    nameZh: '迷你播放器',
+    series: 'tokens',
+    description: 'Compact audio widget with live EQ bars and transport toggle.',
+    descriptionZh: '集成了动态声波频谱与播放控制键的紧凑媒体浮窗。',
+    paths: [
+      'M3.5 6.5A2 2 0 0 1 5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z',
+      'M6.5 8h4v4h-4z',
+      'M10 15.5l4-2.5l-4-2.5z',
+      'M16.5 8v4',
+      'M14.5 9.5v2.5',
+    ],
+    duotoneFills: ['M6.5 8h4v4h-4z'],
+    motionType: 'wave',
+    motionSpec: '900ms staggered equalizer bar oscillation + play state pop',
+    motionSpecZh: '900ms 频谱柱错峰律动配合播放/暂停瞬态切换',
+    keywords: ['player', 'music', 'audio', 'media', 'widget'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'cover-flow',
+    indexNum: '11',
+    name: 'Cover Flow',
+    nameZh: '封面轮播流',
+    series: 'tokens',
+    description: '3D perspective stacked carousel with depth scaling.',
+    descriptionZh: '带景深缩放与两侧透视退让的 3D 卡片轮播流。',
+    paths: [
+      'M8.5 5.5h7v13h-7z',
+      'M5.5 7.5H3.5v9h2',
+      'M18.5 7.5h2v9h-2',
+    ],
+    duotoneFills: ['M8.5 5.5h7v13h-7z'],
+    motionType: 'slide',
+    motionSpec: '240ms perspective translateX + center depth focus',
+    motionSpecZh: '240ms 前后切换卡片并伴随纵深透视缩放过渡',
+    keywords: ['carousel', 'coverflow', 'gallery', 'cards', '3d'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'tilt-card',
+    indexNum: '12',
+    name: 'Tilt Card',
+    nameZh: '3D 视差卡片',
+    series: 'tokens',
+    description: 'Pointer-responsive 3D perspective card with specular sheen.',
+    descriptionZh: '随指针位置产生 3D 倾角与金属高光扫过的交互卡片。',
+    paths: [
+      'M4 7.5A2 2 0 0 1 6 5.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z',
+      'M7 10h4',
+      'M7 13.5h7',
+      'M15.5 9.5l2 2',
+    ],
+    duotoneFills: ['M4 7.5A2 2 0 0 1 6 5.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z'],
+    motionType: 'bow',
+    motionSpec: '180ms rotateX/rotateY perspective follow + specular glare',
+    motionSpecZh: '180ms 实时追踪鼠标产生双轴透视倾斜与反光',
+    keywords: ['tilt', '3d', 'card', 'perspective', 'hover'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'toast-notice',
+    indexNum: '13',
+    name: 'Toast',
+    nameZh: '轻提示气泡',
+    series: 'workflow',
+    description: 'Action-triggered floating confirmation banner.',
+    descriptionZh: '操作触发后自顶部平滑降落并自动收起的轻量提示气泡。',
+    paths: [
+      'M5 6.5A2 2 0 0 1 7 4.5h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z',
+      'M8.5 8.5l1.3 1.3l2.7-2.6',
+      'M9 17.5h6',
+    ],
+    duotoneFills: ['M5 6.5A2 2 0 0 1 7 4.5h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z'],
+    motionType: 'roll',
+    motionSpec: '200ms vertical slide-in with spring settle',
+    motionSpecZh: '200ms 垂直位移动效弹出保存状态提示条',
+    keywords: ['toast', 'notification', 'alert', 'save', 'banner'],
+    sourceInspiration: 'ui-ux-pro-max',
+  },
+  {
+    id: 'stories-stack',
+    indexNum: '14',
+    name: 'Stories',
+    nameZh: '动态故事环',
+    series: 'tokens',
+    description: 'Segmented progress bars atop rich media story card.',
+    descriptionZh: '顶部带分段进度条与光泽过渡的多帧故事浏览卡片。',
+    paths: [
+      'M6 5.5A2 2 0 0 1 8 3.5h8a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z',
+      'M8.5 6.5h2.5',
+      'M13 6.5h2.5',
+      'M9 16.5h6',
+    ],
+    duotoneFills: ['M6 5.5A2 2 0 0 1 8 3.5h8a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z'],
+    motionType: 'wave',
+    motionSpec: '2600ms linear segment progress fill across story slides',
+    motionSpecZh: '2600ms 分段进度条顺序填充并切换故事帧',
+    keywords: ['stories', 'progress', 'card', 'feed', 'media'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'swipe-actions',
+    indexNum: '15',
+    name: 'Swipe Actions',
+    nameZh: '滑动操作行',
+    series: 'workflow',
+    description: 'Horizontal row reveal exposing archive & delete actions.',
+    descriptionZh: '列表项横向左滑露出归档与删除快捷操作区。',
+    paths: [
+      'M4 7.5A1.5 1.5 0 0 1 5.5 6h9A1.5 1.5 0 0 1 16 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 16.5z',
+      'M16 9h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 19 15h-3',
+      'M7 11h5',
+    ],
+    duotoneFills: ['M16 9h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 19 15h-3z'],
+    motionType: 'slide',
+    motionSpec: '200ms horizontal row offset revealing secondary actions',
+    motionSpecZh: '200ms 列表行横向滑动露出隐藏操作按钮',
+    keywords: ['swipe', 'list', 'gesture', 'actions', 'mobile'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'wave-bars',
+    indexNum: '16',
+    name: 'Wave Bars',
+    nameZh: '声波频谱',
+    series: 'moments',
+    description: 'Harmonic audio waveform bars pulsing in staggered phase.',
+    descriptionZh: '多频段错峰跳动的语音波形与音频活跃指示器。',
+    paths: [
+      'M4.5 10v4',
+      'M8 7v10',
+      'M12 4.5v15',
+      'M16 7.5v9',
+      'M19.5 10v4',
+    ],
+    duotoneFills: ['M7 6.5h10v11H7z'],
+    motionType: 'wave',
+    motionSpec: '1100ms staggered scaleY harmonic bar oscillation',
+    motionSpecZh: '1100ms 错相垂直缩放形成柔和流畅的声波律动',
+    keywords: ['wave', 'audio', 'voice', 'spectrum', 'sound'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'message-bubble',
+    indexNum: '17',
+    name: 'Message',
+    nameZh: '对话气泡',
+    series: 'workflow',
+    description: 'Dual-sided chat composer with elastic message send pop.',
+    descriptionZh: '消息发送后带轻度缩放与上浮入场效果的对话气泡。',
+    paths: [
+      'M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5a2 2 0 0 1-1.5-2z',
+      'M8.5 9.5h7',
+      'M8.5 12.5h4.5',
+    ],
+    duotoneFills: ['M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5a2 2 0 0 1-1.5-2z'],
+    motionType: 'pop',
+    motionSpec: '190ms bottom-origin scale & translateY message pop',
+    motionSpecZh: '190ms 底部锚点缩放弹出新消息对话气泡',
+    keywords: ['message', 'chat', 'bubble', 'send', 'reply'],
+    sourceInspiration: 'hybrid',
+  },
+  {
+    id: 'magnetic-cta',
+    indexNum: '18',
+    name: 'Magnetic',
+    nameZh: '磁吸按钮',
+    series: 'workflow',
+    description: 'Circular arrow button magnetically pulled toward pointer.',
+    descriptionZh: '指针靠近时产生柔和磁吸位移与箭头推进的引导按钮。',
+    paths: [
+      'M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0',
+      'M9 12h6',
+      'M12.5 9.5L15 12l-2.5 2.5',
+    ],
+    duotoneFills: ['M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0'],
+    motionType: 'slide',
+    motionSpec: '150ms pointer-tracking offset + spring return on leave',
+    motionSpecZh: '150ms 随光标磁吸偏移并在离开时弹性归位',
+    keywords: ['magnetic', 'cta', 'button', 'arrow', 'cursor'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'skeleton-shimmer',
+    indexNum: '19',
+    name: 'Skeleton',
+    nameZh: '流光骨架屏',
+    series: 'workflow',
+    description: 'Structured placeholder card swept by diagonal light sheen.',
+    descriptionZh: '带有柔和斜向高光扫过的零抖动异步加载骨架占位卡。',
+    paths: [
+      'M4 6.5A2 2 0 0 1 6 4.5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z',
+      'M7.5 9.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+      'M13 8.5h3.5',
+      'M13 11.5h2.5',
+      'M7.5 15h9',
+    ],
+    duotoneFills: ['M7.5 14.5h9v2h-9z'],
+    motionType: 'wave',
+    motionSpec: '2200ms continuous shimmer gradient translation',
+    motionSpecZh: '2200ms 平滑金属光泽扫描，避免生硬闪烁',
+    keywords: ['skeleton', 'shimmer', 'loading', 'placeholder', 'card'],
+    sourceInspiration: 'ui-ux-pro-max',
+  },
+  {
+    id: 'text-reveal',
+    indexNum: '20',
+    name: 'Text Reveal',
+    nameZh: '文字揭幕',
+    series: 'workflow',
+    description: 'Masked baseline typography reveal with crisp stagger.',
+    descriptionZh: '沿文字基线遮罩向上渐显的编辑级排版入场动效。',
+    paths: [
+      'M4.5 7.5h15',
+      'M12 7.5v11',
+      'M7.5 15.5h9',
+      'M6 18.5h12',
+    ],
+    duotoneFills: ['M4.5 7.5h15v3h-15z'],
+    motionType: 'draw',
+    motionSpec: '280ms clip-path baseline wipe + opacity reveal',
+    motionSpecZh: '280ms 基线遮罩裁剪展开与透明度渐入',
+    keywords: ['text', 'reveal', 'typography', 'mask', 'editorial'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'orbit-satellites',
+    indexNum: '21',
+    name: 'Orbit',
+    nameZh: '行星轨道',
+    series: 'moments',
+    description: 'Core node orbited by rhythmic satellite indicator.',
+    descriptionZh: '围绕核心节点稳定公转的卫星微动效，适合后台同步态。',
+    paths: [
+      'M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0',
+      'M12 12m-7.5 0a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0',
+      'M17.3 6.7m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+    ],
+    duotoneFills: ['M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0'],
+    motionType: 'tick',
+    motionSpec: '4000ms orbital rotation around concentric track',
+    motionSpecZh: '4000ms 围绕中心核均匀旋转的卫星轨迹',
+    keywords: ['orbit', 'sync', 'loading', 'planet', 'loop'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'cart-badge',
+    indexNum: '22',
+    name: 'Cart Badge',
+    nameZh: '购物袋角标',
+    series: 'tokens',
+    description: 'Shopping bag paired with spring-bouncing numeric badge.',
+    descriptionZh: '每次加购触发角标数字弹性跳跃的电商购物袋控件。',
+    paths: [
+      'M6 8.5h12l-1 10.5H7z',
+      'M9 8.5V7a3 3 0 0 1 6 0v1.5',
+      'M17.5 5.5m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0',
+    ],
+    duotoneFills: ['M6 8.5h12l-1 10.5H7z'],
+    motionType: 'pop',
+    motionSpec: '240ms badge bounce + tabular count increment',
+    motionSpecZh: '240ms 角标数字弹性放大回落提示数量变化',
+    keywords: ['cart', 'bag', 'badge', 'ecommerce', 'add'],
+    sourceInspiration: 'hybrid',
+  },
+  {
+    id: 'heartbeat-ecg',
+    indexNum: '23',
+    name: 'Heartbeat',
+    nameZh: '心率脉搏',
+    series: 'moments',
+    description: 'Animated ECG waveform trace with live BPM readout.',
+    descriptionZh: '实时流动的心电波形轨迹与等宽心率读数监测。',
+    paths: [
+      'M3.5 12h4l2-5.5l2.5 11l2.5-7l1.5 1.5h4.5',
+    ],
+    duotoneFills: ['M6 7h12v10H6z'],
+    motionType: 'draw',
+    motionSpec: '2200ms continuous ECG stroke-dashoffset trace',
+    motionSpecZh: '2200ms 连续流动的心电图波峰扫描轨迹',
+    keywords: ['heartbeat', 'ecg', 'pulse', 'health', 'bpm'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'face-id',
+    indexNum: '24',
+    name: 'Face ID',
+    nameZh: '面容识别',
+    series: 'workflow',
+    description: 'Corner viewfinder brackets with sweeping biometric scan line.',
+    descriptionZh: '四角取景框与垂直光束扫描的生物特征认证动效。',
+    paths: [
+      'M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8',
+      'M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8',
+      'M20 16v2.5A1.5 1.5 0 0 1 18.5 20H16',
+      'M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16',
+      'M9 9.5v1.5',
+      'M15 9.5v1.5',
+      'M9.5 14.5c1.5 1.3 3.5 1.3 5 0',
+    ],
+    duotoneFills: ['M7 7h10v10H7z'],
+    motionType: 'wave',
+    motionSpec: '2400ms vertical biometric scan beam + verify check',
+    motionSpecZh: '2400ms 纵向生物特征扫描光带往返校验',
+    keywords: ['faceid', 'biometric', 'auth', 'scan', 'security'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'bulge-volume',
+    indexNum: '25',
+    name: 'Bulge Volume',
+    nameZh: '膨胀音量条',
+    series: 'navigation',
+    description: 'Vertical capsule fader that subtly bulges on interaction.',
+    descriptionZh: '交互按压时胶囊体产生微膨胀反馈的垂直音量调节器。',
+    paths: [
+      'M9 5.5a3 3 0 0 1 6 0v13a3 3 0 0 1-6 0z',
+      'M9 12.5h6',
+    ],
+    duotoneFills: ['M9 12.5h6v6a3 3 0 0 1-6 0z'],
+    motionType: 'bow',
+    motionSpec: '200ms capsule scaleX(1.12) bulge + fill level transition',
+    motionSpecZh: '200ms 调节时胶囊横向微胀并平滑改变填充高度',
+    keywords: ['volume', 'slider', 'bulge', 'audio', 'capsule'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'ring-dots',
+    indexNum: '26',
+    name: 'Ring Dots',
+    nameZh: '环点加载',
+    series: 'moments',
+    description: '10-dot radial progress wheel with sequential fade wave.',
+    descriptionZh: '由环形排列圆点逐级明暗渐变构成的轻量加载轮盘。',
+    paths: [
+      'M12 4.5v.01',
+      'M16.4 5.9v.01',
+      'M19.1 9.7v.01',
+      'M19.1 14.3v.01',
+      'M16.4 18.1v.01',
+      'M12 19.5v.01',
+      'M7.6 18.1v.01',
+      'M4.9 14.3v.01',
+      'M4.9 9.7v.01',
+      'M7.6 5.9v.01',
+    ],
+    duotoneFills: ['M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0'],
+    motionType: 'tick',
+    motionSpec: '1200ms stepped radial opacity trail',
+    motionSpecZh: '1200ms 顺时针点阵亮度拖尾循环指示',
+    keywords: ['dots', 'ring', 'spinner', 'loading', 'radial'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'step-track',
+    indexNum: '27',
+    name: 'Step Track',
+    nameZh: '步骤轨道',
+    series: 'navigation',
+    description: 'Multi-step horizontal rail with gliding active node.',
+    descriptionZh: '多步骤引导轨道，点击前后按钮平滑切换激活节点。',
+    paths: [
+      'M4 12h16',
+      'M6 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+      'M12 12m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0',
+      'M18 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+    ],
+    duotoneFills: ['M12 12m-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0'],
+    motionType: 'slide',
+    motionSpec: '200ms progress line width & active node snap',
+    motionSpecZh: '200ms 进度连线延伸与当前节点弹性放大',
+    keywords: ['steps', 'wizard', 'track', 'progress', 'onboarding'],
+    sourceInspiration: 'ui-ux-pro-max',
+  },
+  {
+    id: 'breath-orb',
+    indexNum: '28',
+    name: 'Breath Orb',
+    nameZh: '光韵球体',
+    series: 'moments',
+    description: 'Soft luminous sphere oscillating smoothly in scale.',
+    descriptionZh: '模拟自然呼吸节奏的柔和光韵球体，适合语音/待机态。',
+    paths: [
+      'M12 12m-5.5 0a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0',
+    ],
+    duotoneFills: ['M12 12m-7.5 0a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0'],
+    motionType: 'wave',
+    motionSpec: '2600ms cubic-bezier(0.16, 1, 0.3, 1) calm scale breath',
+    motionSpecZh: '2600ms 舒缓周期性缩放与外晕透明度呼吸',
+    keywords: ['orb', 'sphere', 'breath', 'ambient', 'voice'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'notch-slider',
+    indexNum: '29',
+    name: 'Notch Slider',
+    nameZh: '刻度滑块',
+    series: 'navigation',
+    description: 'Discrete ruler-notch selector (XS · S · M · L · XL).',
+    descriptionZh: '带离散刻度吸附档位（XS 到 XL）的精准尺码/参数滑块。',
+    paths: [
+      'M4 12h16',
+      'M5 10v4',
+      'M8.5 10v4',
+      'M12 10v4',
+      'M15.5 9v6',
+      'M19 10v4',
+    ],
+    duotoneFills: ['M15.5 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0'],
+    motionType: 'tick',
+    motionSpec: '160ms magnetic snap to nearest ruler detent',
+    motionSpecZh: '160ms 磁吸锁定最近刻度档位并高亮当前标签',
+    keywords: ['notch', 'slider', 'size', 'discrete', 'detent'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'quantity-stepper',
+    indexNum: '30',
+    name: 'Quantity',
+    nameZh: '数量步进器',
+    series: 'navigation',
+    description: 'Odometer numeric stepper with minus/plus tactile buttons.',
+    descriptionZh: '带加减触发按钮与等宽数字滚动的防抖动数量控制器。',
+    paths: [
+      'M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 15.5z',
+      'M6.5 12h2.5',
+      'M15 12h2.5',
+      'M16.25 10.75v2.5',
+      'M12 10v4',
+    ],
+    duotoneFills: ['M14.5 8.5h4v7h-4z'],
+    motionType: 'roll',
+    motionSpec: '180ms vertical digit roll + button press compression',
+    motionSpecZh: '180ms 按钮微压反馈叠加等宽数值垂直翻转',
+    keywords: ['quantity', 'stepper', 'odometer', 'count', 'ecommerce'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'pulse-dots',
+    indexNum: '31',
+    name: 'Pulse Dots',
+    nameZh: '输入脉冲点',
+    series: 'moments',
+    description: 'Three staggered typing/thinking dots in gentle bounce.',
+    descriptionZh: '三点错峰弹跳的等待输入与 AI 思考状态指示器。',
+    paths: [
+      'M6.5 12m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0',
+      'M12 12m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0',
+      'M17.5 12m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0',
+    ],
+    duotoneFills: ['M5 9.5h14v5H5z'],
+    motionType: 'wave',
+    motionSpec: '1400ms staggered translateY(-4px) dot bounce',
+    motionSpecZh: '1400ms 三点依次轻盈跃起并保持平滑节奏',
+    keywords: ['typing', 'dots', 'thinking', 'loading', 'ai'],
+    sourceInspiration: 'ui-ux-pro-max',
+  },
+  {
+    id: 'plan-picker',
+    indexNum: '32',
+    name: 'Plan Picker',
+    nameZh: '方案选择器',
+    series: 'tokens',
+    description: 'Multi-tier pricing card selector with crisp border highlight.',
+    descriptionZh: '高亮选中方案并微幅抬升对比的订阅套餐卡片矩阵。',
+    paths: [
+      'M4 6.5h4.5v11H4z',
+      'M9.75 5h4.5v14h-4.5z',
+      'M15.5 6.5H20v11h-4.5z',
+    ],
+    duotoneFills: ['M9.75 5h4.5v14h-4.5z'],
+    motionType: 'pop',
+    motionSpec: '180ms card scale(1.04) elevation on plan selection',
+    motionSpecZh: '180ms 切换方案时高亮边界并轻抬升选中卡片',
+    keywords: ['pricing', 'plan', 'cards', 'selector', 'tier'],
+    sourceInspiration: 'ui-ux-pro-max',
+  },
+  {
+    id: 'pull-cord',
+    indexNum: '33',
+    name: 'Pull Cord',
+    nameZh: '弹性拉绳',
+    series: 'navigation',
+    description: 'Physical pull-down cord with damped elastic snap-back.',
+    descriptionZh: '下拉触发切换后带物理过冲回弹的灯绳交互控件。',
+    paths: [
+      'M12 4a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4',
+      'M12 8.4v8.6',
+      'M12 18.5m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+    ],
+    duotoneFills: ['M12 6.2m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0'],
+    motionType: 'bow',
+    motionSpec: '420ms vertical pull extension + spring overshoot settle',
+    motionSpecZh: '420ms 下拉拉伸形变并伴随阻尼过冲回弹',
+    keywords: ['pull', 'cord', 'string', 'spring', 'physics'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'elastic-slider',
+    indexNum: '34',
+    name: 'Elastic Slider',
+    nameZh: '弹性读数滑块',
+    series: 'navigation',
+    description: 'Horizontal precision rail with floating pill value thumb.',
+    descriptionZh: '内置悬浮胶囊数值读数与底部精密刻度的弹性滑块。',
+    paths: [
+      'M4 11h4',
+      'M16 11h4',
+      'M8.5 8.5h7v5h-7z',
+      'M6 16.5v1.5',
+      'M10 16.5v1.5',
+      'M14 16.5v1.5',
+      'M18 16.5v1.5',
+    ],
+    duotoneFills: ['M8.5 8.5h7v5h-7z'],
+    motionType: 'slide',
+    motionSpec: '160ms thumb stretch + live tabular value update',
+    motionSpecZh: '160ms 拖拽滑块微拉伸并实时更新胶囊数值',
+    keywords: ['elastic', 'slider', 'range', 'value', 'ruler'],
+    sourceInspiration: 'ui-moments',
+  },
+  {
+    id: 'alignment-switch',
+    indexNum: '35',
+    name: 'Alignment',
+    nameZh: '对齐方式',
+    series: 'tokens',
+    description: 'Typography alignment bar with sliding active pill.',
+    descriptionZh: '排版工具栏左/中/右对齐选择器，带实时行线重排动效。',
+    paths: [
+      'M4.5 6.5h15',
+      'M7 10h10',
+      'M4.5 13.5h15',
+      'M8.5 17h7',
+    ],
+    duotoneFills: ['M8 12.5h8v5.5H8z'],
+    motionType: 'slide',
+    motionSpec: '180ms line alignment shift + selector pill glide',
+    motionSpecZh: '180ms 文本行线同步平移重排与滑块切换',
+    keywords: ['align', 'text', 'editor', 'toolbar', 'layout'],
+    sourceInspiration: 'ui-ux-pro-max',
+  },
+  {
+    id: 'liquid-morph',
+    indexNum: '36',
+    name: 'Morph',
+    nameZh: '有机形变',
+    series: 'moments',
+    description: 'Continuous organic border-radius fluid shape morphing.',
+    descriptionZh: '连续平滑变换多组圆角曲率的有机液态几何图形。',
+    paths: [
+      'M12 4.5c4.2 0 7.5 2.8 7.5 7c0 4.5-3.2 8-7.8 8c-4.4 0-7.2-3.2-7.2-7.5C4.5 7.6 7.8 4.5 12 4.5z',
+    ],
+    duotoneFills: [
+      'M12 4.5c4.2 0 7.5 2.8 7.5 7c0 4.5-3.2 8-7.8 8c-4.4 0-7.2-3.2-7.2-7.5C4.5 7.6 7.8 4.5 12 4.5z',
+    ],
+    motionType: 'wave',
+    motionSpec: '4200ms continuous organic border-radius interpolation',
+    motionSpecZh: '4200ms 柔和连续的有机轮廓插值形变动画',
+    keywords: ['morph', 'blob', 'liquid', 'organic', 'shape'],
+    sourceInspiration: 'ui-moments',
+  },
+];
+
+export function iconToSvgString(
+  icon: UIIconDefinition,
+  options: {
+    size?: number;
+    strokeWidth?: number;
+    styleMode?: 'line' | 'duotone' | 'solid' | 'moment';
+    color?: string;
+    includeXmlComment?: boolean;
+  } = {}
+): string {
+  const {
+    size = 24,
+    strokeWidth = 1.75,
+    styleMode = 'duotone',
+    color = 'currentColor',
+    includeXmlComment = false,
+  } = options;
+
+  const isDuotone = styleMode === 'duotone' || styleMode === 'moment';
+  const isSolid = styleMode === 'solid';
+
+  const fillLayer =
+    (isDuotone || isSolid) && icon.duotoneFills.length > 0
+      ? icon.duotoneFills
+          .map(
+            (d) =>
+              `  <path d="${d}" fill="${color}" fill-opacity="${isSolid ? '0.28' : '0.16'}" stroke="none" />`
+          )
+          .join('\n')
+      : '';
+
+  const strokeLayer = icon.paths
+    .map((d) => `  <path d="${d}" />`)
+    .join('\n');
+
+  const effectiveStroke = isSolid ? Math.min(2.4, strokeWidth + 0.45) : strokeWidth;
+
+  const comment = includeXmlComment
+    ? `<!-- ${icon.indexNum ? `${icon.indexNum}. ` : ''}${icon.name} (${icon.nameZh}) · KasperUI Studio -->\n`
+    : '';
+
+  return `${comment}<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${effectiveStroke}" stroke-linecap="round" stroke-linejoin="round">\n${fillLayer ? `${fillLayer}\n` : ''}${strokeLayer}\n</svg>`;
+}
+
+export function iconToReactTsx(
+  icon: UIIconDefinition,
+  strokeWidth = 1.75,
+  styleMode: 'line' | 'duotone' | 'solid' | 'moment' = 'duotone'
+): string {
+  const pascalName =
+    icon.id
+      .split('-')
+      .filter(Boolean)
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join('') + 'Icon';
+
+  const isDuotone = styleMode === 'duotone' || styleMode === 'moment';
+  const isSolid = styleMode === 'solid';
+  const effectiveStroke = isSolid ? Math.min(2.4, strokeWidth + 0.45) : strokeWidth;
+
+  const fillPaths =
+    (isDuotone || isSolid) && icon.duotoneFills.length > 0
+      ? icon.duotoneFills
+          .map(
+            (d) =>
+              `      <path d="${d}" fill="currentColor" fillOpacity={${isSolid ? '0.28' : '0.16'}} stroke="none" />`
+          )
+          .join('\n')
+      : '';
+
+  const strokePaths = icon.paths.map((d) => `      <path d="${d}" />`).join('\n');
+
+  return `import type { SVGProps } from 'react';
+
+export function ${pascalName}({
+  size = 24,
+  strokeWidth = ${effectiveStroke},
+  animated = true,
+  className = '',
+  ...props
+}: SVGProps<SVGSVGElement> & { size?: number; animated?: boolean }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={\`\${animated ? 'transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105' : ''} \${className}\`}
+      {...props}
+    >
+${fillPaths ? `${fillPaths}\n` : ''}${strokePaths}
+    </svg>
+  );
+}
+`;
+}

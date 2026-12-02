@@ -1,0 +1,10 @@
+<!-- 29. Notch Slider (刻度滑块) · KasperUI Studio -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15.5 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" fill="currentColor" fill-opacity="0.16" stroke="none" />
+  <path d="M4 12h16" />
+  <path d="M5 10v4" />
+  <path d="M8.5 10v4" />
+  <path d="M12 10v4" />
+  <path d="M15.5 9v6" />
+  <path d="M19 10v4" />
+</svg>
