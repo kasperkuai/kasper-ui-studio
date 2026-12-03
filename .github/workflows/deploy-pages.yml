@@ -1,0 +1,70 @@
+# GitHub Pages deploy for kasper-ui-studio — DRAFT, not yet added to the repo
+#
+# Why: the repo https://github.com/kasperkuai/kasper-ui-studio went public
+# 2026-12-02 (commit 0d081896, 69 files) but is code-only. A Pages deploy makes
+# the React/Vite studio viewable live, so it can be linked from
+# kasperkuai.github.io. Assistant offered this at 2026-12-02 13:07 CST;
+# kasper has not said yes yet — needs his go-ahead before anything is pushed.
+#
+# Two things the workflow needs, both verified from the local copy of the repo
+# (~/workspace/kasper-ui-studio):
+# 1. vite.config.ts has NO `base` set. Project Pages serves under
+#    /kasper-ui-studio/, so add:  base: '/kasper-ui-studio/',
+#    inside defineConfig. Without it, built asset URLs point at the domain
+#    root and the page loads blank.
+# 2. There is NO package-lock.json in the repo, so `npm ci` would fail.
+#    This workflow uses `npm install` instead. (Committing a lockfile later
+#    would let it switch to `npm ci` for reproducible builds.)
+#
+# How to apply (delivery agent, after kasper says yes):
+# - Add this file as .github/workflows/deploy-pages.yml on main.
+# - Add the one-line base change to vite.config.ts and commit both.
+# - In repo Settings > Pages > Build and deployment > Source, pick
+#   "GitHub Actions". First deploy runs on the push; live URL will be
+#   https://kasperkuai.github.io/kasper-ui-studio/
+# - The workflow only runs npm install + vite build; it does not run any
+#   script from the uploaded zip (scripts/push-to-kasperkuai.sh is untouched).
+# - Caveat: the app is a Vite React SPA; if any view fetches data from the
+#   Express dev server (server.ts), that part will not work on static Pages.
+#   The icon/studio views are client-side, so the main demo should render.
+
+name: Deploy kasper-ui-studio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm install
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
